@@ -63,5 +63,5 @@ function runSequence(showSeconds, idleSeconds) {
   showCard();
 }
 
-// 2s visible, 10 minutes hidden between cards
-runSequence(10, 600);
+// 15s visible, 10 minutes hidden between cards
+runSequence(15, 600);

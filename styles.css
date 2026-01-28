@@ -123,6 +123,184 @@ body {
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
+.card.is-youtube {
+  grid-template-columns: 72px auto;
+}
+
+.yt-cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 44px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 8px 12px;
+  /* Click ring alignment (relative to .yt-cta). */
+  --yt-click-button-x: 52px;
+  --yt-click-button-y: 72px;
+  --yt-click-bell-x: calc(100% - 36px);
+  --yt-click-bell-y: 72px;
+  /* Cursor path alignment (relative to .yt-cta). */
+  --yt-cursor-start-x: 120px;
+  --yt-cursor-start-y: 10px;
+  --yt-cursor-button-x: 10px;
+  --yt-cursor-button-y: 60px;
+  --yt-cursor-bell-x: 120px;
+  --yt-cursor-bell-y: 60px;
+  --yt-cursor-end-x: 120px;
+  --yt-cursor-end-y: 30px;
+  /* Click timings to sync with cursor taps. */
+  --yt-click-button-delay: 1.35s;
+  --yt-click-bell-delay: 7.15s;
+}
+
+.yt-button {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #ff1f1f;
+  color: #ffffff;
+  font-family: "Roboto Condensed", system-ui, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+.yt-bell {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(20, 20, 20, 0.75);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.yt-bell i {
+  color: #f0f0f0;
+  font-size: 18px;
+}
+
+.yt-handle {
+  grid-column: 1 / -1;
+  grid-row: 1 / 2;
+  font-family: "Oswald", system-ui, sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.yt-cursor {
+  position: absolute;
+  left: 40px;
+  top: 24px;
+  opacity: 0;
+  transform: translate(0, 0);
+  pointer-events: none;
+}
+
+.yt-cursor i {
+  font-size: 28px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.yt-click {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yt-click--button {
+  /* Button click ring position (relative to .yt-cta). */
+  left: var(--yt-click-button-x);
+  top: var(--yt-click-button-y);
+}
+
+.yt-click--bell {
+  /* Bell click ring position (relative to .yt-cta). */
+  left: var(--yt-click-bell-x);
+  top: var(--yt-click-bell-y);
+}
+
+.card.is-active .yt-cursor {
+  animation: yt-cursor-move var(--show-duration) ease-in-out both;
+}
+
+.card.is-active .yt-click--button {
+  animation: yt-click var(--show-duration) ease-out both;
+  animation-delay: var(--yt-click-button-delay);
+}
+
+.card.is-active .yt-click--bell {
+  animation: yt-click var(--show-duration) ease-out both;
+  animation-delay: var(--yt-click-bell-delay);
+}
+
+@keyframes yt-cursor-move {
+  0% {
+    opacity: 0;
+    transform: translate(var(--yt-cursor-start-x), var(--yt-cursor-start-y))
+      scale(1);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(var(--yt-cursor-button-x), var(--yt-cursor-button-y))
+      scale(1);
+  }
+  22% {
+    transform: translate(var(--yt-cursor-button-x), var(--yt-cursor-button-y))
+      scale(0.92);
+  }
+  32% {
+    transform: translate(var(--yt-cursor-button-x), var(--yt-cursor-button-y))
+      scale(1);
+  }
+  48% {
+    transform: translate(var(--yt-cursor-bell-x), var(--yt-cursor-bell-y))
+      scale(1);
+  }
+  58% {
+    transform: translate(var(--yt-cursor-bell-x), var(--yt-cursor-bell-y))
+      scale(0.92);
+  }
+  68% {
+    transform: translate(var(--yt-cursor-bell-x), var(--yt-cursor-bell-y))
+      scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--yt-cursor-end-x), var(--yt-cursor-end-y))
+      scale(1);
+  }
+}
+
+@keyframes yt-click {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  10% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card {
     transform: none;
@@ -134,6 +312,23 @@ body {
     grid-template-columns: 56px auto;
     gap: 12px;
     padding: 10px 0;
+  }
+
+  .card.is-youtube {
+    grid-template-columns: 1fr;
+  }
+
+  .yt-cta {
+    grid-template-columns: auto 40px;
+  }
+
+  .yt-button {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+
+  .yt-handle {
+    font-size: 22px;
   }
 
   .label {
