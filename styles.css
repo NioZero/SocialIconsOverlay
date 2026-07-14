@@ -74,6 +74,11 @@ body {
   --accent-soft: rgba(29, 155, 240, 0.18);
 }
 
+.card.is-twitch {
+  --accent: #9146ff;
+  --accent-soft: rgba(145, 70, 255, 0.18);
+}
+
 .card.is-bluesky {
   --accent: #4aa3ff;
   --accent-soft: rgba(74, 163, 255, 0.18);
